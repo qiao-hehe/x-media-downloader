@@ -1,0 +1,127 @@
+/* X (Twitter) 推文操作栏原生感下载按钮与 Toast 提示样式 */
+
+.xmd-btn-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+}
+
+.xmd-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: rgb(113, 118, 123);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1;
+}
+
+.xmd-download-btn:hover {
+  background-color: rgba(29, 155, 240, 0.14);
+  color: rgb(29, 155, 240);
+}
+
+.xmd-download-btn:active {
+  transform: scale(0.92);
+}
+
+.xmd-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.xmd-gif-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.xmd-gif-tag:empty {
+  display: none;
+}
+
+.xmd-btn--gif {
+  color: rgb(168, 85, 247);
+}
+
+.xmd-btn--gif:hover {
+  background-color: rgba(168, 85, 247, 0.16);
+  color: rgb(192, 132, 252);
+}
+
+.xmd-btn--done {
+  color: rgb(0, 186, 124);
+}
+
+.xmd-btn--done:hover {
+  background-color: rgba(0, 186, 124, 0.14);
+  color: rgb(0, 186, 124);
+}
+
+.xmd-btn--loading {
+  opacity: 0.65;
+  pointer-events: none;
+  animation: xmd-pulse 1s ease-in-out infinite;
+}
+
+@keyframes xmd-pulse {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* 左下角悬浮 Toast 进度提示 */
+.xmd-toast-container {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.xmd-toast {
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.xmd-toast--success {
+  border-color: rgba(0, 186, 124, 0.55);
+  background: rgba(6, 78, 59, 0.92);
+}
+
+.xmd-toast--error {
+  border-color: rgba(244, 63, 94, 0.6);
+  background: rgba(136, 19, 55, 0.92);
+}
+
+.xmd-toast--hide {
+  opacity: 0;
+  transform: translateY(8px);
+}

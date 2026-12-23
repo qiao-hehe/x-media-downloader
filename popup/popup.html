@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X 媒体原图 & GIF 下载助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">X</div>
+        <div>
+          <h1>X 媒体下载助手</h1>
+          <p class="subtitle">无损原图 · 高清视频 · 真 GIF 离线转码</p>
+        </div>
+      </div>
+      <span class="version-pill">v1.0</span>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">累计下载</span>
+        <strong id="statTotal" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card stat-card--accent">
+        <span class="stat-label">GIF 离线转码</span>
+        <strong id="statGif" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">GIF 动图下载模式</h2>
+      <div class="field">
+        <label for="gifMode">导出格式</label>
+        <select id="gifMode">
+          <option value="gif">离线转码为真 .gif（推荐，表情包直接动）</option>
+          <option value="mp4">直下原始无损 .mp4（极速、体积小）</option>
+          <option value="both">双份全下（同时保存 .gif + .mp4）</option>
+        </select>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="gifFps">GIF 帧率 (FPS)</label>
+          <select id="gifFps">
+            <option value="10">10 FPS（轻量）</option>
+            <option value="15">15 FPS（均衡）</option>
+            <option value="20">20 FPS（丝滑）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gifMaxWidth">GIF 最大宽度</label>
+          <select id="gifMaxWidth">
+            <option value="360">360 px</option>
+            <option value="480">480 px（推荐）</option>
+            <option value="640">640 px（高清）</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">原图与归档设置</h2>
+      <div class="two-col">
+        <div class="field">
+          <label for="rootFolder">保存根目录</label>
+          <input id="rootFolder" type="text" placeholder="X-Media" maxlength="40" />
+        </div>
+        <div class="field">
+          <label for="imageFormat">原图格式偏好</label>
+          <select id="imageFormat">
+            <option value="keep">保持原格式 (orig)</option>
+            <option value="jpg">强制 JPG (orig)</option>
+            <option value="png">强制 PNG (orig)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="toggle-row">
+        <span>按画师 @handle 自动分文件夹</span>
+        <input id="groupByAuthor" type="checkbox" />
+      </label>
+
+      <label class="toggle-row">
+        <span>开启下载去重（跳过已保存媒体）</span>
+        <input id="deduplicate" type="checkbox" />
+      </label>
+
+      <label class="toggle-row">
+        <span>GIF 推文高亮显示紫色 GIF 标签</span>
+        <input id="showGifBadge" type="checkbox" />
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">最近下载记录</h2>
+        <button id="clearHistoryBtn" type="button" class="link-btn">清空</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">还没有下载记录，去 X 逛逛点一下推文右下角按钮吧~</li>
+      </ul>
+    </section>
+
+    <div id="saveTip" class="save-tip" aria-live="polite"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
